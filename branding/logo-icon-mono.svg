@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Bitcoin Vibe monochrome app mark">
+  <title>Bitcoin Vibe</title>
+  <defs>
+    <mask id="bvMonoCut">
+      <rect x="0" y="0" width="512" height="512" fill="#FFFFFF"/>
+      <g transform="translate(99 0)" fill="#000000">
+        <path fill-rule="evenodd" d="M52 80 L160 80 A82 82 0 0 1 160 244 L172 252 A90 90 0 0 1 172 432 L52 432 Z M116 116 L160 116 A46 46 0 0 1 160 208 L116 208 Z M116 288 L172 288 A50 50 0 0 1 172 388 L116 388 Z"/>
+        <rect x="112" y="36" width="26" height="440" rx="13"/>
+        <rect x="182" y="36" width="26" height="440" rx="13"/>
+      </g>
+    </mask>
+  </defs>
+  <rect x="0" y="0" width="512" height="512" rx="116" fill="currentColor" mask="url(#bvMonoCut)"/>
+</svg>

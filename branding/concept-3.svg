@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Bitcoin Vibe concept 3: Vibe Wave B">
+  <title>Concept 3 - Vibe Wave B</title>
+  <defs>
+    <linearGradient id="c3Orange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F9A93C"/>
+      <stop offset="1" stop-color="#EE7D0B"/>
+    </linearGradient>
+    <clipPath id="c3Clip"><rect x="0" y="0" width="512" height="512" rx="116"/></clipPath>
+  </defs>
+  <g clip-path="url(#c3Clip)">
+    <rect x="0" y="0" width="512" height="512" fill="url(#c3Orange)"/>
+    <g transform="translate(99 -34)" fill="#FFFFFF">
+      <path fill-rule="evenodd" d="M52 80 L160 80 A82 82 0 0 1 160 244 L172 252 A90 90 0 0 1 172 432 L52 432 Z M116 116 L160 116 A46 46 0 0 1 160 208 L116 208 Z M116 288 L172 288 A50 50 0 0 1 172 388 L116 388 Z"/>
+      <rect x="112" y="36" width="26" height="440" rx="13"/>
+      <rect x="182" y="36" width="26" height="440" rx="13"/>
+    </g>
+    <g fill="#14B8A6">
+      <rect x="116" y="424" width="26" height="44" rx="13"/>
+      <rect x="158" y="404" width="26" height="64" rx="13"/>
+      <rect x="200" y="384" width="26" height="84" rx="13"/>
+      <rect x="242" y="404" width="26" height="64" rx="13"/>
+      <rect x="284" y="424" width="26" height="44" rx="13"/>
+      <rect x="326" y="396" width="26" height="72" rx="13"/>
+      <rect x="368" y="416" width="26" height="52" rx="13"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Bitcoin Vibe">
+  <title>Bitcoin Vibe</title>
+  <defs>
+    <linearGradient id="bvOrangeA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F9A93C"/>
+      <stop offset="1" stop-color="#EE7D0B"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="512" height="512" fill="url(#bvOrangeA)"/>
+  <g fill="none" stroke="#14B8A6" stroke-width="16">
+    <circle cx="256" cy="256" r="150" opacity="0.30"/>
+    <circle cx="256" cy="256" r="196" opacity="0.20"/>
+    <circle cx="256" cy="256" r="242" opacity="0.12"/>
+  </g>
+  <g transform="translate(99 0)" fill="#FFFFFF">
+    <path fill-rule="evenodd" d="M52 80 L160 80 A82 82 0 0 1 160 244 L172 252 A90 90 0 0 1 172 432 L52 432 Z M116 116 L160 116 A46 46 0 0 1 160 208 L116 208 Z M116 288 L172 288 A50 50 0 0 1 172 388 L116 388 Z"/>
+    <rect x="112" y="36" width="26" height="440" rx="13"/>
+    <rect x="182" y="36" width="26" height="440" rx="13"/>
+  </g>
+</svg>

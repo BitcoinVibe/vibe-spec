@@ -1,0 +1,23 @@
+# The node itself is a separate checkout (upstream Bitcoin/Knots plus Vibe branches).
+/knots/
+
+# The assembler is NOT free software, so it is not redistributed here.
+/assemble-knots/
+
+# Local authentication plumbing (GitHub App, token minting, askpass) plus the
+# wake trigger. The method lives in spec/; the credentials setup stays local.
+/tools/
+
+# Volatile monitor state plus the PR JSON cache. The cache is stateful (a hit is
+# never re-fetched), so it is machine-local; triage.sh recreates the directory.
+spec/geninfo-to-html-cache/
+spec/.vibe-activity-state
+spec/.vibe-new-prs-state
+spec/.vibe-new-prs-fetch-stamp
+
+# Editor/scratch leftovers.
+*~
+*.swp
+
+# Local machine overrides for triage.sh (scratch location etc.).
+spec/triage.local.sh

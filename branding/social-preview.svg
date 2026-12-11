@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="Bitcoin Vibe Node">
+  <title>Bitcoin Vibe Node</title>
+  <defs>
+    <linearGradient id="bvOrangeS" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F9A93C"/>
+      <stop offset="1" stop-color="#EE7D0B"/>
+    </linearGradient>
+    <clipPath id="bvTileS"><rect x="0" y="0" width="512" height="512" rx="116"/></clipPath>
+  </defs>
+  <rect x="0" y="0" width="1280" height="640" fill="#FFFFFF"/>
+  <g transform="translate(110 144) scale(0.6875)">
+    <g clip-path="url(#bvTileS)">
+      <rect x="0" y="0" width="512" height="512" fill="url(#bvOrangeS)"/>
+      <g fill="none" stroke="#14B8A6" stroke-width="16">
+        <circle cx="256" cy="256" r="150" opacity="0.30"/>
+        <circle cx="256" cy="256" r="196" opacity="0.20"/>
+        <circle cx="256" cy="256" r="242" opacity="0.12"/>
+      </g>
+      <g transform="translate(99 0)" fill="#FFFFFF">
+        <path fill-rule="evenodd" d="M52 80 L160 80 A82 82 0 0 1 160 244 L172 252 A90 90 0 0 1 172 432 L52 432 Z M116 116 L160 116 A46 46 0 0 1 160 208 L116 208 Z M116 288 L172 288 A50 50 0 0 1 172 388 L116 388 Z"/>
+        <rect x="112" y="36" width="26" height="440" rx="13"/>
+        <rect x="182" y="36" width="26" height="440" rx="13"/>
+      </g>
+    </g>
+  </g>
+  <text x="524" y="336" font-family="'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="140" font-weight="700" fill="#14161B">Bitcoin Vibe</text>
+  <text x="528" y="416" font-family="'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="52" font-weight="600" letter-spacing="12" fill="#0E8F86">NODE</text>
+</svg>
