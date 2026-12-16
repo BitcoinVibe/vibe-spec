@@ -5,6 +5,13 @@ own audit and after resolving any dependency the same way as the added candidate
 Any audit here is LLM-performed (no human review), and a candidate may itself be
 LLM-generated with no human review.
 
+> **Closed-PR sweep (2026-12-16).** All 205 closed PRs on `bitcoinknots/bitcoin` were
+> enumerated (most recent first). 146 were already referenced here or in the spec, 7 of the
+> remaining 8 are already inside the base tag, and the last one (`#533`, ZBTC identity set)
+> was staged — nothing from the closed surface is left tracked here. The open surface was
+> exhausted earlier, so further candidate hunting now needs new upstream work, not backlog.
+> See `k533.md` and `README.md`.
+
 > **Cascade rebuild (2026-12-05).** Upstream force-pushed `bitcoinknots/bitcoin#481`
 > (`24a4831ac72c` → `37c0f11e2c8f`; the option became the default-OFF
 > `-rejectunknowninputscripts`). Every `vibedev` integration branch downstream of it was
