@@ -345,10 +345,10 @@ a build to regenerate.
 Published and reproducible from public inputs:
 
 - `BitcoinVibe/bitcoin` holds **only** the release branch `29.x-vibe` (published tip
-  `c073d0fe5c`) plus the tags copied from upstream. Intermediate branches live in
+  `3c1c784729ba`) plus the tags copied from upstream. Intermediate branches live in
   `BitcoinVibe-devel/bitcoin`, fetched as the `vibedev` remote. Release-tail branches:
-  `vibedev/vibe_branding-29` (`3cc3ae39f9ee`), `vibedev/vibe_relnotes-29`
-  (`ec837cd29a`). Candidate branches were **rebuilt** on the common base tag
+  `vibedev/vibe_branding-29` (`41dda6177111`), `vibedev/vibe_relnotes-29`
+  (`a60ba0449a98`). Candidate branches were **rebuilt** on the common base tag
   `v29.5.1.knots20260508` (`b4c8f9f4aa`) for the milestone-11 pass (below): Vibe
   `vibedev/btrfs-nocow-29` (`48d52b5075`, `v1`), `vibedev/prune-refetch-29`
   (`63dc6c3796`, `v2`), `vibedev/psbt-global-xpub-29` (`07b963f458`, `v3`); Knots
@@ -676,6 +676,48 @@ vibedev/vibe_relnotes-29` = `933182ff5d`.
 
 Chain (… → relnotes, 2026-12-10): `k523 … k439 → v5 → v6 → (delete_release_notes_fragments) →
 vibedev/vibe_branding-29 → (bump_version) → vibedev/vibe_relnotes-29` = `c073d0fe5c`.
+
+### Candidate updates (2026-12-16)
+
+- **Closed-PR sweep.** With the open upstream surface exhausted, a closed-but-unmerged sweep
+  enumerated 205 closed PRs on `bitcoinknots/bitcoin`; 146 were already referenced here and 7
+  of the remaining 8 turned out to be inside the base tag already (the 2026-05-08 set, `#453`,
+  `#242`). One survivor: **`k533`** (ZBTC identity/docs/a dormant ASERT helper). See
+  `candidates/k533.md`. The closed surface is now as exhausted as the open one.
+- **`k533` staged** on `vibedev/k533-29` (tip `d11ecc01371d`), rebased from the base tag.
+  Screened PASS (no B1–B4; the ASERT helper is unreferenced, so no S1) and audited LLM-only.
+  Deviates twice: the secp256k1 module sources are reset to the vendored upstream form (the
+  branch silently drops the ellswift secret-key overflow arm and the schnorrsig nonce
+  memclear), and `README.md` keeps Vibe's identity/routing text with the ZBTC material folded
+  in below as a declared non-consensus design target.
+- **Branding step extended** (`vibedev/vibe_branding-29` `41dda6177111`) to carry the same
+  README, since both steps own that file; without it every assembly run hits the same
+  textual conflict.
+- **`contrib/circular-dependencies.py` fix has fallout.** The dead `return` had hidden every
+  cycle, so the repaired checker reports 29 genuine ones (mostly Core/Knots baseline) and
+  `lint-circular-dependencies.py` fails outright. Knots had emptied the expectation list;
+  the current set is restored on `vibedev/k533-29` so the lint is usable again.
+- **`sys/auxv.h` restored for POWER8.** The duplicate-include cleanup removes it from
+  `src/crypto/sha256.cpp` because the ARM block above already has one, but the two are
+  different `#if`s and the POWER8 path calls `getauxval(AT_HWCAP2)`. An x86 build cannot see
+  it; restored on the integration branch.
+- **The `zbtc-core/` skeleton had never linked.** Its CTest target defines `main` twice (in
+  `tests/test_version.c` and `tests/test_bytes.c`), so nothing had ever been run, and once it
+  linked `test_round_trip()` turned out to return the success conjunction while its caller reads
+  non-zero as failure. Both fixed on the integration branch; `ctest` passes. Dormant subtree, not
+  in the node build.
+- Re-assembled to a fixed point (no conflicts) and republished as `29.x-vibe` = `3c1c784729ba`.
+  `make -j12`, the full `test_bitcoin` suite, `feature_torcontrol.py`,
+  `p2p_blake2b_prefork_peer_policy.py` (v1+v2), `wallet_createwallet.py`,
+  `feature_fee_estimates_persist.py`, `lint-circular-dependencies.py` and the standalone
+  `zbtc-core` `ctest` all pass.
+  `lint-include-guards.py` still fails on `src/mapport_hooks.h` — pre-existing since `k232`,
+  not caused by this pass. Release notes gained the ZBTC paragraph plus changelog lines.
+- Known and deliberately left: the `#533` author closed the PR 24 h after opening it with no
+  comments, and the branch is deleted (head kept only by `origin-pull-k/533/head`).
+
+Chain (… → relnotes, 2026-12-16): `k523 … k439 → v5 → v6 → (delete_release_notes_fragments) →
+vibedev/vibe_branding-29 → (bump_version) → vibedev/vibe_relnotes-29` = `3c1c784729ba`.
 
 ## References
 
