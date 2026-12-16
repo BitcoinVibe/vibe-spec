@@ -684,7 +684,7 @@ vibedev/vibe_branding-29 → (bump_version) → vibedev/vibe_relnotes-29` = `c07
   of the remaining 8 turned out to be inside the base tag already (the 2026-05-08 set, `#453`,
   `#242`). One survivor: **`k533`** (ZBTC identity/docs/a dormant ASERT helper). See
   `candidates/k533.md`. The closed surface is now as exhausted as the open one.
-- **`k533` staged** on `vibedev/k533-29` (tip `d11ecc01371d`), rebased from the base tag.
+- **`k533` staged** on `vibedev/k533-29` (tip `6e048d2ccfb5`), rebased from the base tag.
   Screened PASS (no B1–B4; the ASERT helper is unreferenced, so no S1) and audited LLM-only.
   Deviates twice: the secp256k1 module sources are reset to the vendored upstream form (the
   branch silently drops the ellswift secret-key overflow arm and the schnorrsig nonce
