@@ -18,7 +18,11 @@
 #     (the derived upstream, always consulted); and
 #   * the explicit branch token that follows `last=<sha>`, when present
 #     (`origin-pull-*/N/head`, `owner/branch`, `vibedev/branch`).
-# Both are compared to the fetched ref in the local knots checkout. The script
+# Both are compared to the fetched ref in the local knots checkout. A token
+# prefixed with `!` means "only this upstream", exactly as in the assembler, so
+# the derived PR ref is NOT consulted for that pin (a Vibe-origin PR keeps its
+# head one commit ahead of the tree on purpose, see PROCESS-IMPROVEMENTS 33).
+# The script
 # NEVER fetches: another process may be using the repo, and triage.sh has just
 # refreshed the refs. A ref absent locally is skipped (not reported), since the
 # update check cannot validate what it cannot resolve either.
@@ -80,7 +84,9 @@ PAIRS=$(awk '
 			split(tok, g, /[ \t]+/)
 			pin = g[1]
 			ref = (g[2] != "" ? g[2] : "")
-			if (derived != "" && derived != ref) print NR "\t" pin "\t" derived "\t" label
+			only = 0
+			if (ref ~ /^!/) { only = 1; sub(/^!/, "", ref) }
+			if (derived != "" && !only && derived != ref) print NR "\t" pin "\t" derived "\t" label
 			if (ref ~ /\//)                      print NR "\t" pin "\t" ref     "\t" label
 			s = substr(s, RSTART + RLENGTH)
 		}

@@ -230,21 +230,24 @@ checkout v29.5.1.knots20260508
 # v6: connect one block per step on the background chainstate (BitcoinVibe PR #6; no upstream PR; staged last).
 	v6  vibedev/background-one-block-vibe-29	aa3e291812	last=2a64b3dff666 origin-pull-v/6/head
 	(CHECK-LAST)	last=f5df86c5fc1e vibedev/background-one-block-vibe-29
-# v7: the non-coin part of k533, dug out of it while k533 itself was reverted (BitcoinVibe PR #7;
+# v8: the non-coin part of k533, dug out of it while k533 itself was reverted (BitcoinVibe PR #8;
 # upstream source bitcoinknots/bitcoin#533, closed unmerged by its author). The list commit is Vibe's.
-	v7  vibedev/v7-29	44b6d53e76	last=f1726bd419 origin-pull-v/7/head
-	(CHECK-LAST)	last=f1726bd419 vibedev/v7-29
+# #7 was the first attempt, opened from this very branch, and GitHub auto-marked it merged. #8's head is
+# the separate branch BitcoinVibe/v7-29, held one empty commit ahead of the assembled tree so it can
+# never be marked merged (PROCESS-IMPROVEMENTS 33); hence the `!` upstream, the head is not the pin.
+	v8  vibedev/v8-29	89ef0f9b88	last=4b173bea1c !vibedev/v8-29
+	(CHECK-LAST)	last=4b173bea1c vibedev/v8-29
 # ---- Vibe release tail (mirrors Knots end-of-release work) ----
 # Pre-branding: drop upstream release-note fragments added by candidates.
-	n/a   (delete_release_notes_fragments)		c98aabdf6d
+	n/a   (delete_release_notes_fragments)		de71ed2821
 # Branding: "Bitcoin Knots" -> "Bitcoin Vibe Node" (name + BIP14 user-agent).
-	n/a  vibedev/vibe_branding-29	768ddf16fc	last=35bb33a8c9 vibedev/vibe_branding-29
+	n/a  vibedev/vibe_branding-29	f507c7cece	last=35bb33a8c9 vibedev/vibe_branding-29
 # Bump the release suffix, preserving Knots ancestry (same mechanism as Knots' spec):
 #   29.5.1.knots20260508.vibe20261208
 #   -> /Satoshi:29.5.1/Knots:20260508/Vibe:20261208/
-	n/a  (bump_version=knots20260508.vibe20261208)	73840e36c1
+	n/a  (bump_version=knots20260508.vibe20261208)	89b525a20b
 # Vibe release notes (replaces the upstream Knots notes at release time).
-	n/a  vibedev/vibe_relnotes-29	908489db55	last=3a9ae9fa77 vibedev/vibe_relnotes-29
+	n/a  vibedev/vibe_relnotes-29	dff84acfb4	last=4f2a3ba441 vibedev/vibe_relnotes-29
 # TODO(release): regenerate doc/man + shell completions + share/examples/bitcoin.conf
 #   (Knots: cherrypick 68b8ee1ccf0). Requires a CMAKE_BUILD_TYPE=Release build
 #   and the maintainer dobuild/runtest scaffolding.

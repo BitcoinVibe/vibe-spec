@@ -743,5 +743,37 @@ Options, in order of preference:
 Also note the ordering trap this exposed: a head commit is only detected if it is the head *at
 the moment* the base is pushed. Publishing first and rebasing afterwards is already too late.
 
-Untested: whether reopening works for a PR whose merge commit is later reverted, and whether a
-same-commit PR from a second branch is marked merged too. Do not rely on either.
+Untested: whether reopening works for a PR whose merge commit is later reverted.
+
+### What was actually implemented (2026-12-17, on `vibe#8`)
+
+Option 1 works, but not as written above. Rebasing the head onto the published tip does **not**
+make it lead: the same patches are already in the tip, so `git rebase` drops them all as empty and
+the head lands back *on* the tip — reachable again. The head has to carry something that is never
+merged, so it is one **empty marker commit** (`--allow-empty`) on top of the candidate, with the
+reason in its message. The tree and the diff are unchanged; the head simply cannot be reached from
+`29.x-vibe`. Any later rebase of the head needs `--keep-empty` or the marker is dropped and the PR
+is marked merged on the next publish.
+
+Three traps found doing it:
+
+- **Same-repo `head` retarget is ignored.** `PATCH /pulls/N {"head": "other-branch"}` returns 200
+  and the unchanged head; moving a PR between two same-repo branches is not supported (it does work
+  for a different repo). Choose the head branch name before opening.
+- **Deleting the head branch does not close the PR but freezes it.** The PR stays open with its old
+  head SHA recorded, `head.repo` still set, and re-creating the branch name does re-attach it — but
+  until then the head cannot advance and a publish in that window still marks it merged. Re-push
+  the head *before* the base, always.
+- **Order matters at every publish.** The head must be ahead *at the moment the base is pushed*.
+
+Consequence for the spec: the pin must stay on the content branch, not the leading head, or the
+assembler's update check takes the newer head as authoritative and aborts. The line reads
+`last=<branch-tip> !vibedev/vN-29`; the `!` already existed in `get_latest_upstream` for exactly
+this ("only this upstream"), and `check-spec-pins.sh` was taught the same semantics rather than
+being left to flag the deliberate lead as drift.
+
+The author matters too: a `-vibe` PAT makes the PR `luke-jr`'s, and the App token cannot open a
+cross-repo PR from `BitcoinVibe-devel` (`fork_collab`, refused even through the GraphQL
+`createPullRequest` with an explicit `headRepositoryId`). A PR that should belong to the automation
+must therefore be **same-repo**, opened with an installation token, from a branch that is never
+merged.
