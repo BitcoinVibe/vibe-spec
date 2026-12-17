@@ -712,3 +712,36 @@ has already said it, drop it or credit it and add only the new part. Posted so f
   **License gap.** Nothing in the tree is free software and there is no `LICENSE` file,
   although `spec/geninfo-to-html.pl` says "See LICENSE for details". The repo is therefore
   all-rights-reserved by default; the terms are a human decision, not something to invent.
+
+## 33. A Vibe-origin PR whose head is the merged branch is auto-marked merged, permanently
+
+The rule is that a Vibe-repo PR is never closed on merge — it stays open until the change moves
+upstream, and only `rejected` closes one. §13 covers the upstream-candidate case: rebasing keeps
+the *author's* head unreachable, so GitHub never notices.
+
+It does not hold for a PR whose head is the `vibedev` branch the spec itself merges. Every
+upstream-facing Vibe PR so far had a head in a *foreign* repo (`luke-jr`, `FlyTheElephant1`, …)
+that is never merged; the reachability trick therefore never applied. `vibedev/v7-29` is both the
+PR head and the spec line, so the assembler merged the head commit as a parent of the published
+merge commit, GitHub saw the head land in the base, marked the PR **merged**, and closed it.
+Reopen is refused for a merged PR (`state cannot be changed. The pull request cannot be
+reopened.` → 422), so it is one-way.
+
+Options, in order of preference:
+
+1. **Give the PR a head that is never merged.** Open it from a second branch (e.g.
+   `vibedev/v7-pr`) that mirrors the spec branch at open time and is refreshed by rebasing it onto
+   the published tip after each publish, while the spec keeps its own `vibedev/v7-29`. The head
+   then always leads the tree and stays unreachable.
+2. **Accept the merged state** and label it `vibe-merged`, as here. It costs the PR as a live
+   discussion surface — later commits to the branch are invisible in it — and a follow-up change
+   needs its own PR.
+3. Push the head to a fresh rebase *after* publishing (rather than before), so that at base-push
+   time the head is already ahead. This only helps if the head is not the spec branch; against
+   the same branch the next assembly merges it again and re-marks it.
+
+Also note the ordering trap this exposed: a head commit is only detected if it is the head *at
+the moment* the base is pushed. Publishing first and rebasing afterwards is already too late.
+
+Untested: whether reopening works for a PR whose merge commit is later reverted, and whether a
+same-commit PR from a second branch is marked merged too. Do not rely on either.

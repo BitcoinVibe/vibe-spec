@@ -345,15 +345,15 @@ a build to regenerate.
 Published and reproducible from public inputs:
 
 - `BitcoinVibe/bitcoin` holds **only** the release branch `29.x-vibe` (published tip
-  `3c1c784729ba`) plus the tags copied from upstream. Intermediate branches live in
+  `908489db55`) plus the tags copied from upstream. Intermediate branches live in
   `BitcoinVibe-devel/bitcoin`, fetched as the `vibedev` remote. Release-tail branches:
-  `vibedev/vibe_branding-29` (`41dda6177111`), `vibedev/vibe_relnotes-29`
-  (`a60ba0449a98`). Candidate branches were **rebuilt** on the common base tag
+  `vibedev/vibe_branding-29` (`35bb33a8c9`), `vibedev/vibe_relnotes-29`
+  (`8b3586cf0d`). Candidate branches were **rebuilt** on the common base tag
   `v29.5.1.knots20260508` (`b4c8f9f4aa`) for the milestone-11 pass (below): Vibe
   `vibedev/btrfs-nocow-29` (`48d52b5075`, `v1`), `vibedev/prune-refetch-29`
   (`63dc6c3796`, `v2`), `vibedev/psbt-global-xpub-29` (`07b963f458`, `v3`); Knots
   integration branches `vibedev/k263-29` (`64815da0e9`), `vibedev/k291-29` (`45170165e4`),
-  `vibedev/k481-29` (`72dd2611cd0b`), `vibedev/k489-29` (`200d58c28fdb`), `vibedev/k527-29`
+  `vibedev/k481-29` (`ee72f2f5eb`), `vibedev/k489-29` (`200d58c28fdb`), `vibedev/k527-29`
   (`6786206cf8b9`), and, for the deferred conflict set (below), `vibedev/k342-29`
   (`146e790fca0f`), `vibedev/k275-29` (`bec1fb61959e`), `vibedev/k313-29`
   (`c6758c062cfb`), `vibedev/k314-29` (`64d830408afe`), and, for the semantic-port
@@ -372,7 +372,8 @@ Published and reproducible from public inputs:
   (`820081ae1499`), `vibedev/k88-29` (`c17f353d355c`), and, for the Qt-theme / dust-guard batch
   (below), `vibedev/k283-29` (`8b9f98c82f8c`) and `vibedev/k439-29` (`8a90f0d389eb`); Vibe
   `vibedev/android-play-apk-29` (`03837608d755`, `v5`) and
-  `vibedev/background-one-block-vibe-29` (`f5df86c5fc1e`, `v6`). (The
+  `vibedev/background-one-block-vibe-29` (`f5df86c5fc1e`, `v6`) and `vibedev/v7-29`
+  (`f1726bd419`, `v7`). (The
   earlier accumulated-state tips from which `29.x-vibe` = `2f32ddab2c` was built are superseded
   on the remote.)
 - Candidates come from their upstream remotes (`luke-jr`, `2rdzy`, `Kilombino`,
@@ -718,6 +719,42 @@ vibedev/vibe_branding-29 → (bump_version) → vibedev/vibe_relnotes-29` = `c07
 
 Chain (… → relnotes, 2026-12-16): `k523 … k439 → v5 → v6 → (delete_release_notes_fragments) →
 vibedev/vibe_branding-29 → (bump_version) → vibedev/vibe_relnotes-29` = `3c1c784729ba`.
+
+### `k533` reverted; the non-coin part kept as `v7` (2026-12-17)
+
+- **Decision: Vibe is not doing coins.** `k533` is one author's brand-new chain with a founder
+  premine and no consensus wiring; it passed the screen only because nothing is enforced yet.
+  `k533` is **out of the tree whole** — README, the 12 `doc/ZBTC_*.md`, both SVGs, the dormant
+  ASERT helper and its unit test, and the `zbtc-core/` skeleton. `candidates/k533.md` keeps the
+  record; the line is gone from the spec.
+- **Three genuine defects it buried are staged instead**, as `BitcoinVibe/bitcoin` **PR #7**
+  (spec id `v7`, on `vibedev/v7-29` tip `f1726bd419`, rebased from the base tag with
+  `Github-Pull`/`Rebased-From` trailers): the dead `return` in
+  `contrib/devtools/circular-dependencies.py`, and two CI defects — `ci.yml` reads
+  `needs.runners.outputs.provider`, which the job never declared, so the warp-runner arm was
+  unreachable, and its `concurrency` group was `github.run_id`, unique per run, so
+  `cancel-in-progress` never fired. The expectation list is Vibe's own work.
+- **Ordering caveat on that lint.** `v7` sits at the end of the candidate list, but four of the
+  29 cycles it records come from candidates merged *before* it, so the list is green at the
+  assembled positions and red at the branch tip in isolation (four "no longer present"). It is
+  green where it matters.
+- **Branding and release notes trimmed.** `vibedev/vibe_branding-29` drops its second commit and
+  is back to `35bb33a8c9`; `vibedev/vibe_relnotes-29` (`3a9ae9fa77`) describes the revert and the
+  three kept fixes instead of the coin.
+- Re-assembled to a fixed point and republished as `29.x-vibe` = `908489db55`. `make -j12`, the
+  full `test_bitcoin` suite, `mempool_script_whitelist.py`, `wallet_createwallet.py`,
+  `feature_fee_estimates_persist.py` and `lint-circular-dependencies.py` pass;
+  `lint-include-guards.py` still fails on `src/mapport_hooks.h` (pre-existing since `k232`).
+- **`k481` was force-pushed** with a new commit (`70365b8d8d`, saturate the priority fee delta
+  with `SaturatingAdd`) whose context assumes the fee-before-scripts block that `k481` itself
+  adds; replayed on top of the branch as `ee72f2f5eb` rather than underneath, so no conflict.
+  `vibedev/k481-29` and its pin are updated.
+- Known: GitHub marked PR #7 **merged** the moment its head became a parent of the published
+  merge commit, and a merged PR cannot be reopened. Vibe-origin PRs whose head *is* the spec
+  branch do that on every publish; see `PROCESS-IMPROVEMENTS.md` §16.
+
+Chain (… → relnotes, 2026-12-17): `k523 … k439 → v5 → v6 → v7 → (delete_release_notes_fragments) →
+vibedev/vibe_branding-29 → (bump_version) → vibedev/vibe_relnotes-29` = `908489db55`.
 
 ## References
 

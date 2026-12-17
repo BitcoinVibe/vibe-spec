@@ -39,58 +39,52 @@ checkout v29.5.1.knots20260508
 	k447  connorslab/policy-truc-only	6325ead011	last=d54ef1e1ae89
 	k452  2rdzy/port-core-35550-sendcmpct-announce	ecc551e6a0	last=c080c0e25f28
 	k460  privkeyio/intro-keep-existing-prune	bc48d2f00e	last=fe5fb9487cd1
-	k481  vibedev/k481-29	6a647fda61	last=d92808070360 origin-pull-k/481/head
-	(CHECK-LAST)	last=72dd2611cd0b vibedev/k481-29
-	(CHECK-LAST)	last=d92808070360 chrisguida/policy-script-whitelist
-	k482  privkeyio/cbm-historical-regtest	33a9d7e045	last=182af72fbd3b
+	k481  vibedev/k481-29	13b5c275fe	last=70365b8d8d origin-pull-k/481/head
+	(CHECK-LAST)	last=ee72f2f5eb vibedev/k481-29
+	(CHECK-LAST)	last=70365b8d8d chrisguida/policy-script-whitelist
+	k482  privkeyio/cbm-historical-regtest	7cb4fb7ddb	last=182af72fbd3b
 	# k487 (jasonsopko/policy-ln-taproot-revoke) is folded into k489-29/k527-29 (merged as a
 	#   dependency there); a standalone line would be a no-op and abort the assembler.
-	k488  jasonsopko/net-serve-blake2b-to-download-peers	fd0eb2a149	last=022156961fb5
-	k489  vibedev/k489-29	0eca429d99	last=40099c724408 origin-pull-k/489/head
+	k488  jasonsopko/net-serve-blake2b-to-download-peers	0e2ec1aafd	last=022156961fb5
+	k489  vibedev/k489-29	d2ee042cb1	last=40099c724408 origin-pull-k/489/head
 	(CHECK-LAST)	last=200d58c28fdb vibedev/k489-29
 	(CHECK-LAST)	last=40099c724408 jasonsopko/policy-token-messages
-	k493  2rdzy/backport-35984-psbt-sighash-single	1e9f64896a	last=2e0d8851e89a
-	k494  2rdzy/backport-34931-utxo-abort-on-error	6b44d8bbf4	last=7e8885e527f7
-	k495  2rdzy/backport-35833-log-newlines	3bfc5d061b	last=1512c2c3b677
-	k511  privkeyio/blake2b-static-init-param	4284c94e67	last=16054ca2b4be
-	k512  privkeyio/blake2b-kat-vectors	a2c1af1587	last=68614c0998cc
-	k517  luke-jr/blake2b_wo_nodewitness	60fe2e0eca	last=2f80a3055a68
-	k518  luke-jr/rpc_drop_noncerange	007e84207c	last=59fed3064f47
-	k519  luke-jr/rpc_gbt_implicit_segwit	424118099c	last=c3cd845bfadf
-	k527  vibedev/k527-29	4b3f41ef51	last=e1cfed69549c origin-pull-k/527/head
+	k493  2rdzy/backport-35984-psbt-sighash-single	3e86223c09	last=2e0d8851e89a
+	k494  2rdzy/backport-34931-utxo-abort-on-error	64ad48a5b9	last=7e8885e527f7
+	k495  2rdzy/backport-35833-log-newlines	8663d14ac2	last=1512c2c3b677
+	k511  privkeyio/blake2b-static-init-param	01b51c3b2a	last=16054ca2b4be
+	k512  privkeyio/blake2b-kat-vectors	6426cea013	last=68614c0998cc
+	k517  luke-jr/blake2b_wo_nodewitness	65c12ce461	last=2f80a3055a68
+	k518  luke-jr/rpc_drop_noncerange	9617df9567	last=59fed3064f47
+	k519  luke-jr/rpc_gbt_implicit_segwit	35b9cdbc12	last=c3cd845bfadf
+	k527  vibedev/k527-29	9f6bca07c5	last=e1cfed69549c origin-pull-k/527/head
 	(CHECK-LAST)	last=6786206cf8b9 vibedev/k527-29
 	(CHECK-LAST)	last=e1cfed69549c jasonsopko/policy-unproven-keys
-	k528  RobertClarke/default_minrelay_100	915f4b5589	last=938310402005
+	k528  RobertClarke/default_minrelay_100	d34e3fc3fd	last=938310402005
 
 
 # ---- Follow-on candidates (open-PR sweep 2026-12-02; clean-merge, screened + audited LLM-only) ----
-	k529  privkeyio/tor-onlynet-noproxy-warning	72ec8d8283	last=d465df920a52
-	k530  jasonsopko/ci-each-commit-ubuntu-2404	19b23ca7ad	last=611ed0b372b7
-# k533 (closed-unmerged sweep 2026-12-16): ZBT C core. Screened PASS — the tree is docs,
-# a dormant standalone zbtc-core/ skeleton (not in the root build) and a dormant ASERT helper,
-# so no B1–B4 and no S1; nothing calls it. Staged after k530 because both touch ci.yml.
-# Deviates from the candidate in two places: the secp256k1 module sources are reset to the
-# vendored upstream form (the branch drops the ellswift secret-key overflow arm and the
-# schnorrsig nonce memclear), and README keeps Vibe's identity/routing text with the ZBTC
-# material folded in below as a design target. Audited LLM-only.
-	k533  vibedev/k533-29	b0e79853a9	last=f0a6c671b64c origin-pull-k/533/head
-	(CHECK-LAST)	last=6e048d2ccfb5 vibedev/k533-29
-	k367  Rob1Ham/verify-commits-divergent-history	2e1e8e7e8d	last=8789d482d6b9
-	k393  jasonsopko/txbridge					0f5883a398	last=1b12c3822aa3
-	k408  2rdzy/verify-binaries-knots			dafca0ede1	last=4b495ba45e81
-	k347  pdath/bug-unitester-escaping			e3f4482715	last=e75e047b59d6
-	k331  privkeyio/fix-rpcconsole-wallet-selector-sync	b5d43727fb	last=0f74ad0ba8ee
-	k315  pdath/feature-jemalloc				8aade4318d	last=b6accde72796
-	k307  pdath/blocknotify-http				0dee14a2d9	last=084ec8a6bbd7
-	k278  privkeyio/feature-runtime-scriptcheck-calibration	52489b84b8	last=4c610545cf04
-	k270  privkeyio/compile-tr-native			224c479edf	last=3f21771b496f
-	k248  8144225309/doc-zmq-clarify-data-scope	f04698423c	last=e34d70c0dda3
-	k247  Retropex/rpcexpiry					f39f8d04d9	last=60b618c3aca4
-	k240  Ataraxia009/clean-up-load-chainstate	a8358653fd	last=923c3ab25ad1
-	k236  Retropex/guix-docker					ed0e77d2e1	last=15f098b38369
-	k233  Ataraxia009/rpc-doc-update			5c802891f8	last=7e903b362997
-	k209  mstampfer/test-feature-block-bad-version-log	6da108e47b	last=f6cb99648c18
-	k182  bigshiny90/v29.1-optionsdialog-validation-fixes	8549899e42	last=bb701223ab55
+	k529  privkeyio/tor-onlynet-noproxy-warning	9f68e8257f	last=d465df920a52
+	k530  jasonsopko/ci-each-commit-ubuntu-2404	1ceeecdcba	last=611ed0b372b7
+# k533 (closed-unmerged sweep 2026-12-16) was staged and then reverted whole on 2026-12-17: it is
+# one author's brand-new coin (ZBTC, 21M cap + premine, no consensus wiring), not Bitcoin. The
+# three non-coin fixes it buried live on as v7; its notes stay in spec/candidates/k533.md.
+	k367  Rob1Ham/verify-commits-divergent-history	beae408c51	last=8789d482d6b9
+	k393  jasonsopko/txbridge					28db331de3	last=1b12c3822aa3
+	k408  2rdzy/verify-binaries-knots			c04537766c	last=4b495ba45e81
+	k347  pdath/bug-unitester-escaping			73e6dacc7f	last=e75e047b59d6
+	k331  privkeyio/fix-rpcconsole-wallet-selector-sync	233df47c9a	last=0f74ad0ba8ee
+	k315  pdath/feature-jemalloc				31037e2ea4	last=b6accde72796
+	k307  pdath/blocknotify-http				adf708a1b7	last=084ec8a6bbd7
+	k278  privkeyio/feature-runtime-scriptcheck-calibration	d8d3286b65	last=4c610545cf04
+	k270  privkeyio/compile-tr-native			35a2b98272	last=3f21771b496f
+	k248  8144225309/doc-zmq-clarify-data-scope	169cf7a1df	last=e34d70c0dda3
+	k247  Retropex/rpcexpiry					23a9098ff9	last=60b618c3aca4
+	k240  Ataraxia009/clean-up-load-chainstate	0cb1951efc	last=923c3ab25ad1
+	k236  Retropex/guix-docker					9c1c4f0533	last=15f098b38369
+	k233  Ataraxia009/rpc-doc-update			3d5f598200	last=7e903b362997
+	k209  mstampfer/test-feature-block-bad-version-log	b097101cd1	last=f6cb99648c18
+	k182  bigshiny90/v29.1-optionsdialog-validation-fixes	0a137f5f82	last=bb701223ab55
 
 # ---- LLM/Vibe candidates (BitcoinVibe/bitcoin PRs; integrated by rebasing onto vibedev) ----
 # ORDERING (Luke, 2026-12-03): when the Guix StartOS candidate lands, place it *before*
@@ -98,15 +92,15 @@ checkout v29.5.1.knots20260508
 #   candidates so its Android/Qt/Guix delta reconciles with k283 in its own integration
 #   branch rather than forcing a rebuild of every candidate after it (v6 now follows v5).
 # v1: NOCOW on block/undo files (BitcoinVibe PR #1; no upstream PR).
-	v1  vibedev/btrfs-nocow-29	2b59a0cc32	last=322986217bea origin-pull-v/1/head
+	v1  vibedev/btrfs-nocow-29	42f4c87b60	last=322986217bea origin-pull-v/1/head
 	(CHECK-LAST)	last=48d52b5075d1 vibedev/btrfs-nocow-29
 	(CHECK-LAST)	last=322986217bea luke-jr/llm/feature/20261109/btrfs-nocow
 # v2: on-demand/automatic block re-fetching on pruned nodes (BitcoinVibe PR #2/#4; no upstream PR).
-	v2  vibedev/prune-refetch-29	b043f8b6c7	last=e8c7521519f7 origin-pull-v/4/head
+	v2  vibedev/prune-refetch-29	4e5a03c64f	last=e8c7521519f7 origin-pull-v/4/head
 	(CHECK-LAST)	last=63dc6c3796bf vibedev/prune-refetch-29
 	(CHECK-LAST)	last=e8c7521519f7 luke-jr/llm/rw/prune-refetch
 # v3: populate PSBT_GLOBAL_XPUB from descriptor origins (BitcoinVibe PR #3; upstream bitcoin/bitcoin#36154).
-	v3  vibedev/psbt-global-xpub-29	abb45c6c93	last=b973b0283347 origin-pull-v/3/head
+	v3  vibedev/psbt-global-xpub-29	eccc60b827	last=b973b0283347 origin-pull-v/3/head
 	(CHECK-LAST)	last=07b963f45874 vibedev/psbt-global-xpub-29
 	(CHECK-LAST)	last=b973b0283347 luke-jr/llm/psbt-global-xpub
 
@@ -117,16 +111,16 @@ checkout v29.5.1.knots20260508
 # src/net_processing.h in the same region as v2; basing on the v3 result keeps every
 # merge a clean fast-forward. Screened against BANNED-CONCEPTS.md and audited
 # (LLM-only) on 2026-12-02.
-	k342  vibedev/k342-29						0b43825e74	last=6d5c5759c9f6 origin-pull-k/342/head
+	k342  vibedev/k342-29						1a36e7de40	last=6d5c5759c9f6 origin-pull-k/342/head
 	(CHECK-LAST)	last=146e790fca0f vibedev/k342-29
 	(CHECK-LAST)	last=6d5c5759c9f6 privkeyio/fix-miner-package-weight
-	k275  vibedev/k275-29						253dfd0a4e	last=b014322790ba origin-pull-k/275/head
+	k275  vibedev/k275-29						4c4d93ddcd	last=b014322790ba origin-pull-k/275/head
 	(CHECK-LAST)	last=bec1fb61959e vibedev/k275-29
 	(CHECK-LAST)	last=b014322790ba privkeyio/feature-rbf-feerate-mode
-	k313  vibedev/k313-29						668b02354f	last=fdf999c6e910 origin-pull-k/313/head
+	k313  vibedev/k313-29						f01ac5fe02	last=fdf999c6e910 origin-pull-k/313/head
 	(CHECK-LAST)	last=c6758c062cfb vibedev/k313-29
 	(CHECK-LAST)	last=fdf999c6e910 pdath/feature-persist-extra-pool
-	k314  vibedev/k314-29						f6a07031da	last=1123cf1eb8a2 origin-pull-k/314/head
+	k314  vibedev/k314-29						0abcb9dcb0	last=1123cf1eb8a2 origin-pull-k/314/head
 	(CHECK-LAST)	last=64d830408afe vibedev/k314-29
 	(CHECK-LAST)	last=1123cf1eb8a2 pdath/doc-contributing
 
@@ -138,25 +132,25 @@ checkout v29.5.1.knots20260508
 # src/test/fuzz/util/mempool.cpp; its doc/release-notes.md hunk is dropped (the release
 # tail replaces that file). Screened against BANNED-CONCEPTS.md and audited (LLM-only)
 # on 2026-12-02.
-	k199  vibedev/k199-29						c76c8e98e3	last=6a7b5bdc70aa origin-pull-k/199/head
+	k199  vibedev/k199-29						f46cafb0b2	last=6a7b5bdc70aa origin-pull-k/199/head
 	(CHECK-LAST)	last=aa40820478e0 vibedev/k199-29
 	(CHECK-LAST)	last=6a7b5bdc70aa mstampfer/cmake-zsh-completion-only
-	k280  vibedev/k280-29						7dd1f4714e	last=92d9cf38beb4 origin-pull-k/280/head
+	k280  vibedev/k280-29						7e384efc24	last=92d9cf38beb4 origin-pull-k/280/head
 	(CHECK-LAST)	last=0ad9c39dc61b vibedev/k280-29
 	(CHECK-LAST)	last=92d9cf38beb4 privkeyio/feature-priority-vsize-discount
-	k338  vibedev/k338-29						da5ff63d24	last=dd4a7c56dee8 origin-pull-k/338/head
+	k338  vibedev/k338-29						5eec6009d0	last=dd4a7c56dee8 origin-pull-k/338/head
 	(CHECK-LAST)	last=edf03ecce181 vibedev/k338-29
 	(CHECK-LAST)	last=dd4a7c56dee8 privkeyio/block-min-feerate-ramp
-	k261  vibedev/k261-29						3070abc537	last=0d95f2d92f4d origin-pull-k/261/head
+	k261  vibedev/k261-29						ad6087d274	last=0d95f2d92f4d origin-pull-k/261/head
 	(CHECK-LAST)	last=55aa6d44eb30 vibedev/k261-29
 	(CHECK-LAST)	last=0d95f2d92f4d privkeyio/216-rework-memory-pressure-system
-	k279  vibedev/k279-29						24411a4f7a	last=274664b4501a origin-pull-k/279/head
+	k279  vibedev/k279-29						7070d6a53a	last=274664b4501a origin-pull-k/279/head
 	(CHECK-LAST)	last=f389e380810c vibedev/k279-29
 	(CHECK-LAST)	last=274664b4501a privkeyio/feature-autosize-dbcache
-	k326  vibedev/k326-29						78d41b8ccb	last=a509a85010b7 origin-pull-k/326/head
+	k326  vibedev/k326-29						5bc6dda126	last=a509a85010b7 origin-pull-k/326/head
 	(CHECK-LAST)	last=b451b45d42cc vibedev/k326-29
 	(CHECK-LAST)	last=a509a85010b7 pdath/lib-univalue-yyjson-pr
-	k343  vibedev/k343-29						915381d347	last=df23907af578 origin-pull-k/343/head
+	k343  vibedev/k343-29						de7084632c	last=df23907af578 origin-pull-k/343/head
 	(CHECK-LAST)	last=0935fa3cca20 vibedev/k343-29
 	(CHECK-LAST)	last=df23907af578 privkeyio/policy-scriptsig-cost
 
@@ -166,19 +160,19 @@ checkout v29.5.1.knots20260508
 # cmake/script/CoverageInclude.cmake.in). #138 was redundant (the base already satisfied
 # it) so it is not staged; #119 was rejected on the malice audit; #378/#456/#475 were
 # deferred. Still held: #324 (RDTS path, left untouched).
-	k96  vibedev/k96-29							b10fa7487c	last=2d944a2a0345 origin-pull-k/96/head
+	k96  vibedev/k96-29							2ae75a7989	last=2d944a2a0345 origin-pull-k/96/head
 	(CHECK-LAST)	last=31ac4eeca05e vibedev/k96-29
 	(CHECK-LAST)	last=2d944a2a0345 lucas-naman/update-repo-url-in-doc
-	k224  vibedev/k224-29						86e2708344	last=b581b4447222 origin-pull-k/224/head
+	k224  vibedev/k224-29						d9c259abf9	last=b581b4447222 origin-pull-k/224/head
 	(CHECK-LAST)	last=43d6f7fe147e vibedev/k224-29
 	(CHECK-LAST)	last=b581b4447222 tevios/rcov-and-genhtml
-	k232  vibedev/k232-29						6020bf1af6	last=0ebd401a8028 origin-pull-k/232/head
+	k232  vibedev/k232-29						7929e8cb0e	last=0ebd401a8028 origin-pull-k/232/head
 	(CHECK-LAST)	last=100ce2812d93 vibedev/k232-29
 	(CHECK-LAST)	last=0ebd401a8028 tevios/update-coverage-include-mapport-test
-	k158  vibedev/k158-29						e3d0355f67	last=6595c90ad3d0 origin-pull-k/158/head
+	k158  vibedev/k158-29						82df0e86fd	last=6595c90ad3d0 origin-pull-k/158/head
 	(CHECK-LAST)	last=5341ac174640 vibedev/k158-29
 	(CHECK-LAST)	last=6595c90ad3d0 luke-jr/pruneduringinit_diskcheck
-	k104  vibedev/k104-29						a2efbda93f	last=1a7d1213560a origin-pull-k/104/head
+	k104  vibedev/k104-29						71a9539692	last=1a7d1213560a origin-pull-k/104/head
 	(CHECK-LAST)	last=e88595f041ab vibedev/k104-29
 	(CHECK-LAST)	last=1a7d1213560a rebroad/trafficgraphwidget-knots
 
@@ -188,11 +182,11 @@ checkout v29.5.1.knots20260508
 # Vibe stages unreviewed changes regardless. Screened against BANNED-CONCEPTS.md and
 # audited (LLM-only). Chained: k281 on k271 (both edit src/qt/optionsdialog.{cpp,h});
 # k412 on k281 (k271/k412 both edit test/functional/test_runner.py).
-	k271  vibedev/k271-29						810d703cd2	last=3376dc7aa6b0 origin-pull-k/271/head
+	k271  vibedev/k271-29						badfa83226	last=3376dc7aa6b0 origin-pull-k/271/head
 	(CHECK-LAST)	last=2fe60a6a579a vibedev/k271-29
-	k281  vibedev/k281-29						f7ed1871ac	last=41f020bea247 origin-pull-k/281/head
+	k281  vibedev/k281-29						747d7b8160	last=41f020bea247 origin-pull-k/281/head
 	(CHECK-LAST)	last=bf6a6c6be302 vibedev/k281-29
-	k412  vibedev/k412-29						c68a2f691f	last=363d44334efb origin-pull-k/412/head
+	k412  vibedev/k412-29						bc9ee24055	last=363d44334efb origin-pull-k/412/head
 	(CHECK-LAST)	last=ab6c88c43206 vibedev/k412-29
 
 
@@ -202,19 +196,19 @@ checkout v29.5.1.knots20260508
 # that was dropped. Chained: k418 on k200 (src/net_processing.cpp); k415 on k418,
 # k417 on k415 (test_runner.py, src/rpc/{blockchain,client}.cpp).
 # Dropped as redundant with the base tree: #106, #151, #484.
-	k200  vibedev/k200-29						0f39e6384a	last=47ac766bac98 origin-pull-k/200/head
+	k200  vibedev/k200-29						97e0a6ece8	last=47ac766bac98 origin-pull-k/200/head
 	(CHECK-LAST)	last=13791ae42f76 vibedev/k200-29
-	k418  vibedev/k418-29						4f39a1fb44	last=7f430380cfb4 origin-pull-k/418/head
+	k418  vibedev/k418-29						1149dad102	last=7f430380cfb4 origin-pull-k/418/head
 	(CHECK-LAST)	last=71e199f47564 vibedev/k418-29
-	k415  vibedev/k415-29						a00f9fc032	last=ba2b21445a42 origin-pull-k/415/head
+	k415  vibedev/k415-29						3ff11a7ea4	last=ba2b21445a42 origin-pull-k/415/head
 	(CHECK-LAST)	last=0f5917d11dd4 vibedev/k415-29
-	k417  vibedev/k417-29						fdc3f464c6	last=8b0635062e1a origin-pull-k/417/head
+	k417  vibedev/k417-29						676af308bc	last=8b0635062e1a origin-pull-k/417/head
 	(CHECK-LAST)	last=ad78d3339dbd vibedev/k417-29
-	k194  vibedev/k194-29						c6d11ceabe	last=a5d4250f845a origin-pull-k/194/head
+	k194  vibedev/k194-29						7e7dcedf98	last=a5d4250f845a origin-pull-k/194/head
 	(CHECK-LAST)	last=c56b199b5080 vibedev/k194-29
-	k251  vibedev/k251-29						a3e80f3a5a	last=054b93d58f23 origin-pull-k/251/head
+	k251  vibedev/k251-29						c055644fa2	last=054b93d58f23 origin-pull-k/251/head
 	(CHECK-LAST)	last=820081ae1499 vibedev/k251-29
-	k88   vibedev/k88-29							626cf4db28	last=baf06d83a5c9 origin-pull-k/88/head
+	k88   vibedev/k88-29							a2e415452e	last=baf06d83a5c9 origin-pull-k/88/head
 	(CHECK-LAST)	last=c17f353d355c vibedev/k88-29
 
 
@@ -225,28 +219,32 @@ checkout v29.5.1.knots20260508
 # (both edit the Qt status bar / options dialog); staged as one rebased commit.
 # #439 is staged as a guard-only net delta: its branch also flipped the -mempooltruc
 # default, already staged by k447, so only the priority coin-age dust guard is kept.
-	k283  vibedev/k283-29						15b1deecbe	last=f42c5d39e122 origin-pull-k/283/head
+	k283  vibedev/k283-29						933251f433	last=f42c5d39e122 origin-pull-k/283/head
 	(CHECK-LAST)	last=8b9f98c82f8c vibedev/k283-29
-	k439  vibedev/k439-29						449b205cdd	last=d896460b810c origin-pull-k/439/head
+	k439  vibedev/k439-29						ed185e33df	last=d896460b810c origin-pull-k/439/head
 	(CHECK-LAST)	last=8a90f0d389eb vibedev/k439-29
 # v5: Guix-built native Android APK (BitcoinVibe PR #5; no upstream PR).
-	v5  vibedev/android-play-apk-29	198b99270e	last=1662b2844fa3 origin-pull-v/5/head
+	v5  vibedev/android-play-apk-29	56be0963c3	last=1662b2844fa3 origin-pull-v/5/head
 	(CHECK-LAST)	last=03837608d755 vibedev/android-play-apk-29
 	(CHECK-LAST)	last=1662b2844fa3 luke-jr/llm/feat/android-play-apk
 # v6: connect one block per step on the background chainstate (BitcoinVibe PR #6; no upstream PR; staged last).
-	v6  vibedev/background-one-block-vibe-29	8bc544952d	last=2a64b3dff666 origin-pull-v/6/head
+	v6  vibedev/background-one-block-vibe-29	aa3e291812	last=2a64b3dff666 origin-pull-v/6/head
 	(CHECK-LAST)	last=f5df86c5fc1e vibedev/background-one-block-vibe-29
+# v7: the non-coin part of k533, dug out of it while k533 itself was reverted (BitcoinVibe PR #7;
+# upstream source bitcoinknots/bitcoin#533, closed unmerged by its author). The list commit is Vibe's.
+	v7  vibedev/v7-29	44b6d53e76	last=f1726bd419 origin-pull-v/7/head
+	(CHECK-LAST)	last=f1726bd419 vibedev/v7-29
 # ---- Vibe release tail (mirrors Knots end-of-release work) ----
 # Pre-branding: drop upstream release-note fragments added by candidates.
-	n/a   (delete_release_notes_fragments)		aed2fe9c7d
+	n/a   (delete_release_notes_fragments)		c98aabdf6d
 # Branding: "Bitcoin Knots" -> "Bitcoin Vibe Node" (name + BIP14 user-agent).
-	n/a  vibedev/vibe_branding-29	35ccbf1fb8	last=41dda6177111 vibedev/vibe_branding-29
+	n/a  vibedev/vibe_branding-29	768ddf16fc	last=35bb33a8c9 vibedev/vibe_branding-29
 # Bump the release suffix, preserving Knots ancestry (same mechanism as Knots' spec):
 #   29.5.1.knots20260508.vibe20261208
 #   -> /Satoshi:29.5.1/Knots:20260508/Vibe:20261208/
-	n/a  (bump_version=knots20260508.vibe20261208)	e2cdafffdd
+	n/a  (bump_version=knots20260508.vibe20261208)	73840e36c1
 # Vibe release notes (replaces the upstream Knots notes at release time).
-	n/a  vibedev/vibe_relnotes-29	3c1c784729	last=a60ba0449a98 vibedev/vibe_relnotes-29
+	n/a  vibedev/vibe_relnotes-29	908489db55	last=3a9ae9fa77 vibedev/vibe_relnotes-29
 # TODO(release): regenerate doc/man + shell completions + share/examples/bitcoin.conf
 #   (Knots: cherrypick 68b8ee1ccf0). Requires a CMAKE_BUILD_TYPE=Release build
 #   and the maintainer dobuild/runtest scaffolding.
