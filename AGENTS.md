@@ -86,13 +86,20 @@
   and route it privately to Luke.
 
 ### Staging repo must stay clean
-- `BitcoinVibe/bitcoin` holds **only** the release branch **`29.x-vibe`** plus the tags
-  copied from upstream. Nothing else, ever.
+- `BitcoinVibe/bitcoin` holds **only** the release branch **`29.x-vibe`**, the
+  **`__PR_target`** branch (a single commit, the latest Knots release tag — what Vibe-origin PRs
+  target so their diff is the candidate's actual delta and the PR is not auto-marked merged),
+  plus the tags copied from upstream. Nothing else, ever.
 - **All intermediate branches live in `BitcoinVibe-devel/bitcoin`** (remote `vibedev`)
   and are referenced from the spec with `last=` (name them with a `vibedev/` prefix).
 - A Vibe-repo PR is **never closed on merge** — it stays **open** until the change is
   *moved upstream to Knots after human review*. Close a PR **only** on **rejection**
   (banned concept or malicious/obfuscated code).
+- **A Vibe-origin PR targets `__PR_target`**, never `29.x-vibe`; its head is a branch in
+  `BitcoinVibe/bitcoin` whose commits the spec pins separately (see `PROCESS-IMPROVEMENTS.md`
+  §33). Re-target a PR to `__PR_target` before pushing an assembly that includes it, so GitHub
+  reports its real diff and cannot mark it merged. A PR opened from a foreign fork keeps
+  `29.x-vibe` as its base unless it needs the delta view.
 - **Keep a candidate's original head out of `29.x-vibe`.** Integrate only by **rebasing**
   its commits (which rewrites the SHAs); **never `git merge` the candidate and never
   squash.** If the original head becomes reachable from `29.x-vibe`, GitHub auto-marks the

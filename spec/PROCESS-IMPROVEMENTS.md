@@ -745,35 +745,37 @@ the moment* the base is pushed. Publishing first and rebasing afterwards is alre
 
 Untested: whether reopening works for a PR whose merge commit is later reverted.
 
-### What was actually implemented (2026-12-17, on `vibe#8`)
+### Resolution: a `__PR_target` branch (2026-12-18)
 
-Option 1 works, but not as written above. Rebasing the head onto the published tip does **not**
-make it lead: the same patches are already in the tip, so `git rebase` drops them all as empty and
-the head lands back *on* the tip — reachable again. The head has to carry something that is never
-merged, so it is one **empty marker commit** (`--allow-empty`) on top of the candidate, with the
-reason in its message. The tree and the diff are unchanged; the head simply cannot be reached from
-`29.x-vibe`. Any later rebase of the head needs `--keep-empty` or the marker is dropped and the PR
-is marked merged on the next publish.
+`BitcoinVibe/bitcoin` now carries a second branch, **`__PR_target`**, holding one commit: the
+latest Knots release tag (`v29.5.1.knots20260508` = `b4c8f9f4aa`), advanced only when the base tag
+moves. A Vibe-origin PR targets `__PR_target` instead of `29.x-vibe`:
 
-Three traps found doing it:
+- The PR diff is the candidate's real delta (merge-base is the tag) instead of collapsing to zero
+  files once the head commit becomes a parent of the published merge.
+- The head commit landing in `29.x-vibe` cannot mark the PR merged, because GitHub only looks at
+  the PR's own base branch.
 
-- **Same-repo `head` retarget is ignored.** `PATCH /pulls/N {"head": "other-branch"}` returns 200
-  and the unchanged head; moving a PR between two same-repo branches is not supported (it does work
-  for a different repo). Choose the head branch name before opening.
-- **Deleting the head branch does not close the PR but freezes it.** The PR stays open with its old
-  head SHA recorded, `head.repo` still set, and re-creating the branch name does re-attach it — but
-  until then the head cannot advance and a publish in that window still marks it merged. Re-push
-  the head *before* the base, always.
-- **Order matters at every publish.** The head must be ahead *at the moment the base is pushed*.
+**Rule: re-target a PR to `__PR_target` before pushing an assembly that includes it.** Changing the
+base works (`PATCH /pulls/N {"base": ...}`), unlike a same-repo `head` retarget, which returns 200
+and silently changes nothing — so open a Vibe-origin PR against `__PR_target` from the start. (A
+foreign-fork PR keeps `29.x-vibe` as its base: its head is not in `29.x-vibe`, so it already keeps
+a live diff and stays open.)
 
-Consequence for the spec: the pin must stay on the content branch, not the leading head, or the
-assembler's update check takes the newer head as authoritative and aborts. The line reads
-`last=<branch-tip> !vibedev/vN-29`; the `!` already existed in `get_latest_upstream` for exactly
-this ("only this upstream"), and `check-spec-pins.sh` was taught the same semantics rather than
-being left to flag the deliberate lead as drift.
+An interim attempt used an **empty marker commit** on the head to keep it one commit ahead of the
+tree. It worked, but only because the base was still `29.x-vibe`, and it left a zero-file diff. It
+is superseded by `__PR_target`; `v8`'s head is the plain four commits again and its pin is back to
+`origin-pull-v/8/head` (`check-spec-pins.sh` still understands `!` upstream tokens, since that is
+how `get_latest_upstream` reads them, but no line needs it now).
 
-The author matters too: a `-vibe` PAT makes the PR `luke-jr`'s, and the App token cannot open a
-cross-repo PR from `BitcoinVibe-devel` (`fork_collab`, refused even through the GraphQL
-`createPullRequest` with an explicit `headRepositoryId`). A PR that should belong to the automation
-must therefore be **same-repo**, opened with an installation token, from a branch that is never
-merged.
+Traps worth remembering:
+
+- **Same-repo `head` retarget is ignored.** `PATCH` accepts it and keeps the old head; choose the
+  head branch name before opening.
+- **Order matters at every publish.** If the base is `29.x-vibe`, the head commit must be absent
+  when the base is pushed; with `__PR_target` the base push is harmless.
+- **The author matters.** A `-vibe` PAT makes the PR `luke-jr`'s, and the App token cannot open a
+  cross-repo PR from `BitcoinVibe-devel` (`fork_collab`, refused even through the GraphQL
+  `createPullRequest` with an explicit `headRepositoryId`). A PR that should belong to the
+  automation must be **same-repo**, opened with an installation token.
+- **Deleting the head branch** leaves the PR open but freezes its recorded head SHA.
