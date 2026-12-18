@@ -230,25 +230,25 @@ checkout v29.5.1.knots20260508
 # v6: connect one block per step on the background chainstate (BitcoinVibe PR #6; no upstream PR; staged last).
 	v6  vibedev/background-one-block-vibe-29	6acc60f9ab	last=2a64b3dff666 origin-pull-v/6/head
 	(CHECK-LAST)	last=f5df86c5fc1e vibedev/background-one-block-vibe-29
-# v8: the non-coin part of k533, dug out of it while k533 itself was reverted (BitcoinVibe PR #8;
-# upstream source bitcoinknots/bitcoin#533, closed unmerged by its author). The list commit is Vibe's.
-# #7 was the first attempt, targeting 29.x-vibe, where the head commit became a parent of the
-# published merge and GitHub auto-marked it merged (PROCESS-IMPROVEMENTS 33). #8 targets the
-# `__PR_target` branch (just the latest Knots tag), so it keeps its real diff and stays open; its
-# head is BitcoinVibe/v7-29.
-	v8  vibedev/v8-29	af120fb8bd	last=4b173bea1c origin-pull-v/8/head
+# v9: the non-coin part of k533, dug out of it while k533 itself was reverted (BitcoinVibe PR #9;
+# #7 and #8 were earlier attempts, see PROCESS-IMPROVEMENTS 33. Upstream source
+# bitcoinknots/bitcoin#533, closed unmerged by its author). The list commit is Vibe's. The PR
+# targets the __PR_target branch (just the latest Knots tag), head vibedev/v8-29 in
+# BitcoinVibe-devel (the branch name predates the PR renumbering), so the diff is real and the PR
+# stays open.
+	v9  vibedev/v8-29	4a76e6eec5	last=4b173bea1c origin-pull-v/9/head
 	(CHECK-LAST)	last=4b173bea1c vibedev/v8-29
 # ---- Vibe release tail (mirrors Knots end-of-release work) ----
 # Pre-branding: drop upstream release-note fragments added by candidates.
-	n/a   (delete_release_notes_fragments)		2dbddbd4ba
+	n/a   (delete_release_notes_fragments)		b3eac6a071
 # Branding: "Bitcoin Knots" -> "Bitcoin Vibe Node" (name + BIP14 user-agent).
-	n/a  vibedev/vibe_branding-29	4e72814c27	last=35bb33a8c9 vibedev/vibe_branding-29
+	n/a  vibedev/vibe_branding-29	1470eeb0a7	last=35bb33a8c9 vibedev/vibe_branding-29
 # Bump the release suffix, preserving Knots ancestry (same mechanism as Knots' spec):
 #   29.5.1.knots20260508.vibe20261208
 #   -> /Satoshi:29.5.1/Knots:20260508/Vibe:20261208/
-	n/a  (bump_version=knots20260508.vibe20261208)	ea031ad584
+	n/a  (bump_version=knots20260508.vibe20261208)	633bc4ce1a
 # Vibe release notes (replaces the upstream Knots notes at release time).
-	n/a  vibedev/vibe_relnotes-29	b9473d4318	last=4f2a3ba441 vibedev/vibe_relnotes-29
+	n/a  vibedev/vibe_relnotes-29	ada29f1f77	last=51f65d03fa vibedev/vibe_relnotes-29
 # TODO(release): regenerate doc/man + shell completions + share/examples/bitcoin.conf
 #   (Knots: cherrypick 68b8ee1ccf0). Requires a CMAKE_BUILD_TYPE=Release build
 #   and the maintainer dobuild/runtest scaffolding.

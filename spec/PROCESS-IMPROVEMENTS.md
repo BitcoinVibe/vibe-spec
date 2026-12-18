@@ -764,9 +764,14 @@ a live diff and stays open.)
 
 An interim attempt used an **empty marker commit** on the head to keep it one commit ahead of the
 tree. It worked, but only because the base was still `29.x-vibe`, and it left a zero-file diff. It
-is superseded by `__PR_target`; `v8`'s head is the plain four commits again and its pin is back to
-`origin-pull-v/8/head` (`check-spec-pins.sh` still understands `!` upstream tokens, since that is
+is superseded by `__PR_target`; the PR's head is the plain four commits again and its pin is
+`origin-pull-v/9/head` (`check-spec-pins.sh` still understands `!` upstream tokens, since that is
 how `get_latest_upstream` reads them, but no line needs it now).
+
+Finally, the head moved out of the release repo altogether: **#9** has its head in
+`BitcoinVibe-devel/bitcoin` (`vibedev/v8-29`; the branch name predates the PR renumbering) and
+its base `__PR_target`, so `BitcoinVibe/bitcoin` holds only `29.x-vibe` and `__PR_target`. #8 was
+closed and its `v7-29` branch deleted.
 
 Traps worth remembering:
 
@@ -774,8 +779,9 @@ Traps worth remembering:
   head branch name before opening.
 - **Order matters at every publish.** If the base is `29.x-vibe`, the head commit must be absent
   when the base is pushed; with `__PR_target` the base push is harmless.
-- **The author matters.** A `-vibe` PAT makes the PR `luke-jr`'s, and the App token cannot open a
-  cross-repo PR from `BitcoinVibe-devel` (`fork_collab`, refused even through the GraphQL
-  `createPullRequest` with an explicit `headRepositoryId`). A PR that should belong to the
-  automation must be **same-repo**, opened with an installation token.
+- **The author matters.** A `-vibe` PAT makes the PR `luke-jr`'s. The App token can open a
+  cross-repo PR from `BitcoinVibe-devel` only through GraphQL `createPullRequest` with
+  `headRepositoryId` **and `maintainerCanModify: false`**; the REST endpoint and the GraphQL
+  default `true` fail with `fork_collab`. A PR that should belong to the automation must be opened
+  with an installation token, and its head belongs in `BitcoinVibe-devel`.
 - **Deleting the head branch** leaves the PR open but freezes its recorded head SHA.

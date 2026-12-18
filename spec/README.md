@@ -345,12 +345,12 @@ a build to regenerate.
 Published and reproducible from public inputs:
 
 - `BitcoinVibe/bitcoin` holds **only** the release branch `29.x-vibe` (published tip
-  `b9473d4318`), the `__PR_target` branch (one commit, the latest Knots tag `v29.5.1.knots20260508`
+  `ada29f1f77`), the `__PR_target` branch (one commit, the latest Knots tag `v29.5.1.knots20260508`
   = `b4c8f9f4aa`, which Vibe-origin PRs target so their diff is the real candidate delta), plus
   the tags copied from upstream. Intermediate branches live in
   `BitcoinVibe-devel/bitcoin`, fetched as the `vibedev` remote. Release-tail branches:
   `vibedev/vibe_branding-29` (`35bb33a8c9`), `vibedev/vibe_relnotes-29`
-  (`8b3586cf0d`). Candidate branches were **rebuilt** on the common base tag
+  (`51f65d03fa`). Candidate branches were **rebuilt** on the common base tag
   `v29.5.1.knots20260508` (`b4c8f9f4aa`) for the milestone-11 pass (below): Vibe
   `vibedev/btrfs-nocow-29` (`48d52b5075`, `v1`), `vibedev/prune-refetch-29`
   (`63dc6c3796`, `v2`), `vibedev/psbt-global-xpub-29` (`07b963f458`, `v3`); Knots
@@ -375,7 +375,7 @@ Published and reproducible from public inputs:
   (below), `vibedev/k283-29` (`8b9f98c82f8c`) and `vibedev/k439-29` (`8a90f0d389eb`); Vibe
   `vibedev/android-play-apk-29` (`03837608d755`, `v5`) and
   `vibedev/background-one-block-vibe-29` (`f5df86c5fc1e`, `v6`) and `vibedev/v8-29`
-  (`4b173bea1c`, `v8`). (The
+  (`4b173bea1c`, `v9`; the branch name predates the PR renumbering).  (The
   earlier accumulated-state tips from which `29.x-vibe` = `2f32ddab2c` was built are superseded
   on the remote.)
 - Candidates come from their upstream remotes (`luke-jr`, `2rdzy`, `Kilombino`,
@@ -729,14 +729,14 @@ vibedev/vibe_branding-29 → (bump_version) → vibedev/vibe_relnotes-29` = `3c1
   `k533` is **out of the tree whole** — README, the 12 `doc/ZBTC_*.md`, both SVGs, the dormant
   ASERT helper and its unit test, and the `zbtc-core/` skeleton. `candidates/k533.md` keeps the
   record; the line is gone from the spec.
-- **Three genuine defects it buried are staged instead**, as `BitcoinVibe/bitcoin` **PR #8**
-  (spec id `v8`, on `vibedev/v8-29` tip `4b173bea1c`, rebased from the base tag with
+- **Three genuine defects it buried are staged instead**, as `BitcoinVibe/bitcoin` **PR #9**
+  (spec id `v9`, on `vibedev/v8-29` tip `4b173bea1c`, rebased from the base tag with
   `Github-Pull`/`Rebased-From` trailers): the dead `return` in
   `contrib/devtools/circular-dependencies.py`, and two CI defects — `ci.yml` reads
   `needs.runners.outputs.provider`, which the job never declared, so the warp-runner arm was
   unreachable, and its `concurrency` group was `github.run_id`, unique per run, so
   `cancel-in-progress` never fired. The expectation list is Vibe's own work.
-- **Ordering caveat on that lint.** `v8` sits at the end of the candidate list, but four of the
+- **Ordering caveat on that lint.** `v9` sits at the end of the candidate list, but four of the
   29 cycles it records come from candidates merged *before* it, so the list is green at the
   assembled positions and red at the branch tip in isolation (four "no longer present"). It is
   green where it matters.
@@ -755,35 +755,43 @@ vibedev/vibe_branding-29 → (bump_version) → vibedev/vibe_relnotes-29` = `3c1
   `-vibe` PAT) with a head commit identical to `vibedev/v7-29`, the branch the spec merges, so
   GitHub marked it **merged** on publish — and a merged PR cannot be reopened. Redone as **#8**,
   opened by `bitcoinvibe[bot]` from the separate branch `BitcoinVibe/v7-29`; #7 stays as a closed
-  record with a pointer. See the 2026-12-18 entry for the final base-branch fix.
+  record with a pointer. See the 2026-12-18 entry for the final base-branch fix (#9).
 - **`check-spec-pins.sh` learned the assembler's `!` upstream** while an empty marker commit was
   tried on #8's head: the guard strips `!` and skips the derived PR ref for that pin, exactly as
-  `get_latest_upstream` does. Still supported, though `v8` no longer needs it (2026-12-18).
+  `get_latest_upstream` does. Still supported, though `v9` no longer needs it (2026-12-18).
 
 Chain (… → relnotes, 2026-12-17): `k523 … k439 → v5 → v6 → v8 → (delete_release_notes_fragments) →
 vibedev/vibe_branding-29 → (bump_version) → vibedev/vibe_relnotes-29` = `dff84acfb4`.
 
-### `__PR_target` branch; `k481` force-pushed again (2026-12-18)
+### `__PR_target` branch; PR #9; `k481` force-pushed again (2026-12-18)
 
 - **New `BitcoinVibe/__PR_target` branch.** A single commit, the latest Knots tag
   (`v29.5.1.knots20260508`, `b4c8f9f4aa`), advanced only when the release base moves. Vibe-origin
-  PRs target it instead of `29.x-vibe`: the diff is then the candidate's real delta (three files
-  for #8, instead of zero once the head commit became a parent of the published merge), and a
-  publish cannot mark the PR merged because GitHub only checks the PR's own base. Rule: re-target a
-  PR to `__PR_target` before pushing an assembly that includes it. #8 was retargeted, its empty
-  marker commit dropped (head = the plain four commits, `4b173bea1c`, on `BitcoinVibe/v7-29`) and
-  its pin is `origin-pull-v/8/head` again. `AGENTS.md` and `PROCESS-IMPROVEMENTS.md` §33 updated.
+  PRs target it instead of `29.x-vibe`: the diff is then the candidate's real delta (three files,
+  instead of zero once the head commit became a parent of the published merge), and a publish
+  cannot mark the PR merged because GitHub only checks the PR's own base. Rule: re-target a PR to
+  `__PR_target` before pushing an assembly that includes it. `AGENTS.md` and
+  `PROCESS-IMPROVEMENTS.md` §33 updated.
+- **PR #9 replaces #8 and #7** (spec id `v9`, branch `vibedev/v8-29` at `4b173bea1c`). #8's head
+  `BitcoinVibe/v7-29` was deleted; intermediate branches belong in `BitcoinVibe-devel`. #9 is
+  opened by `bitcoinvibe[bot]` with its head in `BitcoinVibe-devel/bitcoin` and its base
+  `__PR_target`, so `BitcoinVibe/bitcoin` holds only `29.x-vibe` and `__PR_target`. It needed
+  GraphQL `createPullRequest` with `maintainerCanModify: false` — REST and the default `true`
+  fail with `fork_collab`. #7 and #8 stay closed with pointers, labelled `vibe-merged`. The pin
+  is `origin-pull-v/9/head`; release notes say `vibe#9` (`vibedev/vibe_relnotes-29` =
+  `51f65d03fa`).
 - **`k481` force-pushed again** (`70365b8d8d` → `5392b6598c`): the fee-delta saturation commit's
   functional case now drives an unknown 1-of-11 carrier through the shape check on nodes 0 and 2
   instead of a plain P2WSH spend. Replayed on `vibedev/k481-29` as `26cc187940`; only
   `test/functional/mempool_script_whitelist.py` changes in the published tree, and the test
   passes.
-- Re-assembled to a fixed point and republished as `29.x-vibe` = `b9473d4318` (all merges after
-  `k481` get new hashes; the tree differs from `dff84acfb4` only in that one test file). PR #8
-  remains open, base `__PR_target`, three files changed.
+- Re-assembled to a fixed point and republished as `29.x-vibe` = `ada29f1f77` (intermediate
+  publish `b9473d4318` carried only the `k481` test change; the tree differs from `dff84acfb4`
+  in that one test file plus the `vibe#9` release-note references). PR #9 remains open, base
+  `__PR_target`, three files changed.
 
-Chain (… → relnotes, 2026-12-18): `k523 … k439 → v5 → v6 → v8 → (delete_release_notes_fragments) →
-vibedev/vibe_branding-29 → (bump_version) → vibedev/vibe_relnotes-29` = `b9473d4318`.
+Chain (… → relnotes, 2026-12-18): `k523 … k439 → v5 → v6 → v9 → (delete_release_notes_fragments) →
+vibedev/vibe_branding-29 → (bump_version) → vibedev/vibe_relnotes-29` = `ada29f1f77`.
 
 ## References
 

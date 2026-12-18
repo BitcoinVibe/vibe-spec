@@ -95,11 +95,11 @@
 - A Vibe-repo PR is **never closed on merge** — it stays **open** until the change is
   *moved upstream to Knots after human review*. Close a PR **only** on **rejection**
   (banned concept or malicious/obfuscated code).
-- **A Vibe-origin PR targets `__PR_target`**, never `29.x-vibe`; its head is a branch in
-  `BitcoinVibe/bitcoin` whose commits the spec pins separately (see `PROCESS-IMPROVEMENTS.md`
-  §33). Re-target a PR to `__PR_target` before pushing an assembly that includes it, so GitHub
-  reports its real diff and cannot mark it merged. A PR opened from a foreign fork keeps
-  `29.x-vibe` as its base unless it needs the delta view.
+- **A Vibe-origin PR targets `__PR_target`**, never `29.x-vibe`; its head is a
+  `BitcoinVibe-devel/bitcoin` branch (`vibedev/...`) whose commits the spec pins (see
+  `PROCESS-IMPROVEMENTS.md` §33). Re-target a PR to `__PR_target` before pushing an assembly
+  that includes it, so GitHub reports its real diff and cannot mark it merged. A PR opened from
+  a foreign fork keeps `29.x-vibe` as its base unless it needs the delta view.
 - **Keep a candidate's original head out of `29.x-vibe`.** Integrate only by **rebasing**
   its commits (which rewrites the SHAs); **never `git merge` the candidate and never
   squash.** If the original head becomes reachable from `29.x-vibe`, GitHub auto-marks the
